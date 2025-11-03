@@ -23,20 +23,20 @@ event_data = {
 def add_attendee(name):
     # accesss the list by its key and uses .append() method
     event_data["attendees"].append(name)
-    print(f"✅ {name} has signed up!")
+    print(f" {name} has signed up!")
 
 
 # Updating the inventory 
 def update_inventory(item, count):
     # using dictionary key assignment to set/update the item's count
     event_data["inventory_needed"][item] = count
-    print(f"✅ INVENTORY: Updated {item} to required count of {count}.")
+    print(f" INVENTORY: Updated {item} to required count of {count}.")
 
 # Assigns a volunteer to a task.
 def assign_volunteer(name, task):
     # uses dictionary key assignment to set/update the volunteer's task
     event_data["volunteers"][name] = task
-    print(f"✅ VOLUNTEER: {name} has been assigned to {task}.")
+    print(f" VOLUNTEER: {name} has been assigned to {task}.")
 
 
 # --- 5. DISPLAYING DATA WITH LOOPS AND CONDITIONALS ---
@@ -46,7 +46,7 @@ def display_status():
     print("\n\n--- CURRENT EVENT STATUS ---")
 
     # A. Display Attendees (Using a for loop on a List)
-    print("\n👤 ATTENDEE ROSTER:")
+    print("\n ATTENDEE ROSTER:")
     if not event_data["attendees"]:
         print("    (No attendees signed up yet.)")
     else:
@@ -55,7 +55,7 @@ def display_status():
             print(f"    - {name}")
 
     # B. Display Inventory Needs (Using a for loop on a Dictionary)
-    print("\n📦 INVENTORY REQUIRED:")
+    print("\n INVENTORY REQUIRED:")
     # ITERATES through the dictionary's key-value pairs using .items()
     for item, count in event_data["inventory_needed"].items():
         print(f"    - {item}: {count} required")
@@ -63,12 +63,12 @@ def display_status():
         # C. Use a Conditional (if) inside the loop for an Alert
         # CONDITIONALS: Checks if the count is low.
         if count < 10 and count > 0:
-            print("    🚨 LOW STOCK ALERT: Only a small quantity required.")
+            print("     LOW STOCK ALERT: Only a small quantity required.")
         elif count == 0:
-             print("    ✅ ITEM REMOVED: No longer needed.")
+             print("     ITEM REMOVED: No longer needed.")
 
     # D. Display Volunteers (Using a for loop on a Dictionary)
-    print("\n🤝 VOLUNTEER ASSIGNMENTS:")
+    print("\n VOLUNTEER ASSIGNMENTS:")
     if not event_data["volunteers"]:
         print("    (No volunteers currently assigned.)")
     else:
@@ -106,7 +106,7 @@ def main_menu():
                 count = int(input(f"Enter required count for {item} : "))
                 update_inventory(item, count)
             except ValueError:
-                print("🚨 Error: Count must be a whole number. ")
+                print(" Error: Count must be a whole number. ")
         
         # Choice 3: Assigning a volunteer
         elif choice == "3":
@@ -120,13 +120,13 @@ def main_menu():
 
         # Choice 5: Exiting the program
         elif choice == "5":
-            print("👋 See you next time! Goodbye.")
+            print(" See you next time! Goodbye.")
             # BREAK command stops the 'while True' loop
             break
     
         # Handling all other invalid inputs 
         else:
-            print("🚫 Invalid choice. Please enter a number between 1 and 5.")
+            print(" Invalid choice. Please enter a number between 1 and 5.")
     
 # --- STARTING THE APPLICATION ---
 # This line ensures the function is called only when the script is run directly.
